@@ -30,6 +30,14 @@ def run_program(source: str, out: TextIO) -> SlopError | None:
     return None
 
 
+def check_source(source: str) -> SlopError | None:
+    try:
+        parse(tokenize(source))
+    except SlopError as error:
+        return error
+    return None
+
+
 def run_source(source: str) -> RunResult:
     out = StringIO()
     error = run_program(source, out)
