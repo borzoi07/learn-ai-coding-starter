@@ -42,8 +42,20 @@ CASES = [
     ("hallucinate(nope)✨", "runtime", 1, "undefined variable 'nope'"),
     ("hallucinate(1 / 0)✨", "runtime", 1, "division by zero"),
     ("hallucinate(later())✨\nclanker later() {\n}", "runtime", 1, "undefined variable 'later'"),
-    ("clanker f() {\n}\nf = 2✨", "runtime", 3, "cannot assign to immutable binding 'f'"),
+    ("clanker f() {\n}\nf = 2✨", "runtime", 3, "cannot assign to loadbearing 'f'"),
     ("slop x = 1✨\nslop x = 2✨", "runtime", 2, "'x' is already declared in this scope"),
+    (
+        "loadbearing LIMIT = 100✨\nLIMIT = 200✨",
+        "runtime",
+        2,
+        "cannot assign to loadbearing 'LIMIT'",
+    ),
+    (
+        "loadbearing LIMIT = 100✨\nloadbearing LIMIT = 200✨",
+        "runtime",
+        2,
+        "'LIMIT' is already declared in this scope",
+    ),
     ("vibe 1 {\n}", "runtime", 1, "vibe condition must be a boolean, got number"),
     (
         "clanker add(a, b) {\n    ship a + b✨\n}\nhallucinate(add(1))✨",

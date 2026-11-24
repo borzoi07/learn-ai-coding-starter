@@ -63,6 +63,25 @@ def test_logical_operands_must_be_booleans():
     )
 
 
+def test_loadbearing_can_be_read_while_slop_remains_mutable():
+    source = """loadbearing LIMIT = 100✨
+slop score = 10✨
+score = score + 1✨
+hallucinate(score)✨
+hallucinate(LIMIT)✨"""
+    assert run(source) == "11\n100\n"
+
+
+def test_loadbearing_follows_scope_and_shadowing_rules():
+    source = """loadbearing LIMIT = 100✨
+{
+    loadbearing LIMIT = 200✨
+    hallucinate(LIMIT)✨
+}
+hallucinate(LIMIT)✨"""
+    assert run(source) == "200\n100\n"
+
+
 def test_assignment_walks_up_the_scope_chain():
     source = """slop x = 1✨
 {
