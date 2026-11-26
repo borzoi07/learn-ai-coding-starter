@@ -13,6 +13,12 @@
   //     }
   //   }
   // },
+  // "agents": {
+  //   "quick-thinker": {
+  //     "description": "Fast reasoning with limited iterations",
+  //     "system": "Solve problems with minimal steps.",
+  //     "steps": 5
+  // },
   "permissions": [
     { "action": "run_slop", "resource": "*", "effect": "allow" },
     { "action": "shell", "resource": "*", "effect": "ask" },
