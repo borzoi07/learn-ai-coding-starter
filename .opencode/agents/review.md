@@ -1,7 +1,6 @@
 ---
 description: Reviews code changes for correctness, security, and maintainability without modifying files
 mode: primary
-steps: 2
 permissions:
   - action: "*"
     resource: "*"
