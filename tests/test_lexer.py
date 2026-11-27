@@ -79,6 +79,7 @@ def test_lexical_errors(source: str, line: int, message: str):
     assert info.value.message == message
     assert str(info.value) == f"SlopLang lexical error at line {line}: {message}"
 
+
 def test_error_after_comment_reports_the_following_line():
     with pytest.raises(LexicalError) as info:
         tokenize("— a comment\n@")
