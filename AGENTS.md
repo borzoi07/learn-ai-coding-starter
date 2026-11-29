@@ -31,6 +31,12 @@ uv run ty check
 
 `ty check` currently fails on a pre-existing, test-only type error at `tests/test_nested_calls.py:32`; treat that as a known failure, not a regression.
 
+To run only the comparison/equality tests:
+
+```bash
+uv run pytest tests/test_comparisons.py
+```
+
 ## When to add regression tests
 
 - **Bug fix:** add a test that fails before the fix and passes after it.
