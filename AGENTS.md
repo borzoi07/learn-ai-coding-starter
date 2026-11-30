@@ -31,6 +31,8 @@ uv run ty check
 
 All four commands should pass.
 
+After any code change, run the formatter (`uv run ruff format`) as the very last step, once all other edits and checks are finished.
+
 To run only the comparison/equality tests:
 
 ```bash
