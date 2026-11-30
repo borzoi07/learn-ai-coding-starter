@@ -29,7 +29,7 @@ uv run ruff check
 uv run ty check
 ```
 
-`ty check` currently fails on a pre-existing, test-only type error at `tests/test_nested_calls.py:32`; treat that as a known failure, not a regression.
+All four commands should pass.
 
 To run only the comparison/equality tests:
 

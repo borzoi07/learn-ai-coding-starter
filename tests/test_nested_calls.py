@@ -28,5 +28,4 @@ def test_parser_recognizes_nested_call_as_an_argument():
     assert isinstance(argument, Call)
     assert isinstance(argument.callee, Variable) and argument.callee.name.lexeme == "add"
     assert len(argument.arguments) == 2
-    assert all(isinstance(value, Literal) for value in argument.arguments)
-    assert [value.value for value in argument.arguments] == [1, 2]
+    assert [value.value for value in argument.arguments if isinstance(value, Literal)] == [1, 2]
