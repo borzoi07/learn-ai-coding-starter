@@ -23,3 +23,10 @@ def test_equality_output():
         "equality.slop",
         "✅\n❌\n❌\n",
     )
+
+
+def test_short_circuit_output():
+    assert_example_output(
+        "short-circuit.slop",
+        "❌\n✅\n",
+    )
