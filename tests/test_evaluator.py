@@ -63,6 +63,21 @@ def test_logical_operands_must_be_booleans():
     )
 
 
+def test_variable_names_may_contain_digits_after_the_first_character():
+    source = """slop score2 = 40✨
+score2 = score2 + 2✨
+hallucinate(score2)✨"""
+    assert run(source) == "42\n"
+
+
+def test_function_and_parameter_names_may_contain_digits():
+    source = """clanker add2(value1) {
+    ship value1 + 2✨
+}
+hallucinate(add2(40))✨"""
+    assert run(source) == "42\n"
+
+
 def test_loadbearing_can_be_read_while_slop_remains_mutable():
     source = """loadbearing LIMIT = 100✨
 slop score = 10✨

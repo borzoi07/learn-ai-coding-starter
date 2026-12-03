@@ -47,6 +47,16 @@ def test_hallucinate_is_an_identifier_not_a_keyword():
     assert tokenize("hallucinate")[0].type is TokenType.IDENTIFIER
 
 
+def test_identifiers_may_contain_digits_but_not_start_with_one():
+    assert types("score2 _x1 value_2") == [
+        TokenType.IDENTIFIER,
+        TokenType.IDENTIFIER,
+        TokenType.IDENTIFIER,
+        TokenType.EOF,
+    ]
+    assert types("2score") == [TokenType.NUMBER, TokenType.IDENTIFIER, TokenType.EOF]
+
+
 def test_loadbearing_is_a_keyword():
     assert tokenize("loadbearing")[0].type is TokenType.LOADBEARING
 
