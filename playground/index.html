@@ -131,8 +131,8 @@ ralph count < MAX {
             body: JSON.stringify({ source: source.value }),
           });
           const result = await response.json();
-          if (result.stderr) {
-            output.textContent = "";
+          if (!result.stdout && !result.stderr) {
+            output.textContent = "(no output)";
             return;
           }
           output.textContent = result.stdout;
@@ -141,9 +141,6 @@ ralph count < MAX {
             err.className = "err";
             err.textContent = result.stderr;
             output.appendChild(err);
-          }
-          if (!result.stdout && !result.stderr) {
-            output.textContent = "(no output)";
           }
         } catch (error) {
           output.textContent =
