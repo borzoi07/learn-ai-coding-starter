@@ -40,7 +40,8 @@
           "--isolated",
           "--browser",
           "chromium"
-        ]
+        ],
+        "disabled": true
       },
       // google-chrome install required for chrome-devtools:
       // ```
