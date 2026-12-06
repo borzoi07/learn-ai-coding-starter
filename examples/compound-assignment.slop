@@ -1,0 +1,7 @@
+slop n = 2✨
+n += 3 * 4✨
+hallucinate(n)✨
+
+slop message = “slop”✨
+message += “py”✨
+hallucinate(message)✨

@@ -62,8 +62,11 @@ class Interpreter:
             case VarDecl(name, initializer, mutable):
                 value = self.evaluate(initializer)
                 self.environment.declare(name.lexeme, value, mutable, name.line)
-            case Assign(name, _, value_expr):
+            case Assign(name, operator, value_expr):
                 value = self.evaluate(value_expr)
+                if operator.type is TokenType.PLUS_EQUAL:
+                    current = self.environment.get(name.lexeme, name.line)
+                    value = self.add(current, value, operator)
                 self.environment.assign(name.lexeme, value, name.line)
             case ExprStmt(expression):
                 self.evaluate(expression)

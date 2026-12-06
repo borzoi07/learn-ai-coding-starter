@@ -76,11 +76,11 @@ No implicit conversions.
 ```slop
 loadbearing LIMIT = 100✨
 slop score = 10✨
-score = score + 5✨
-score = score + 1✨
+score += 5✨
+score += 1✨
 ```
 
-Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing mutable variable. Assigning to a `loadbearing` variable is a runtime error: `cannot assign to loadbearing 'LIMIT'`. Reading or assigning an undefined name is a runtime error.
+Assignment is a statement, not an expression: `name = expression✨` or `name += expression✨`. Both update the nearest existing mutable variable. `+=` evaluates the right-hand expression first, then adds it to the variable's current value. Like `+`, it adds two numbers or joins two strings; any other combination is a runtime error. Assigning to a `loadbearing` variable is a runtime error: `cannot assign to loadbearing 'LIMIT'`. Reading or assigning an undefined name is a runtime error.
 
 Every brace block is a lexical scope. Assignment searches the current scope, then each enclosing scope.
 
@@ -131,7 +131,7 @@ hallucinate()✨   — blank line
 
 ## Operators
 
-`+` adds numbers or concatenates strings. `-`, `*`, `/` accept only numbers; division truncates toward zero (`-7 / 2` is `-3`, not floor division's `-4`) and division by zero is a runtime error. `<`, `<=`, `>`, `>=` compare numbers. `==`, `!=` compare any values; different types are unequal, and functions are equal only to themselves. `&&` and `||` require booleans and short-circuit. Unary `-` negates a number. Unary `!` flips a boolean; applying it twice flips it back, and using it on a non-boolean is a runtime error.
+`+` adds numbers or concatenates strings. `+=` is a statement, not an expression, and updates a variable using the same rules as `+`. `-`, `*`, `/` accept only numbers; division truncates toward zero (`-7 / 2` is `-3`, not floor division's `-4`) and division by zero is a runtime error. `<`, `<=`, `>`, `>=` compare numbers. `==`, `!=` compare any values; different types are unequal, and functions are equal only to themselves. `&&` and `||` require booleans and short-circuit. Unary `-` negates a number. Unary `!` flips a boolean; applying it twice flips it back, and using it on a non-boolean is a runtime error.
 
 Precedence, lowest to highest:
 
@@ -159,7 +159,7 @@ variableDecl   -> ( "slop" | "loadbearing" ) IDENTIFIER "=" expression "✨" ;
 
 statement      -> assignStmt | ifStmt | loopStmt | returnStmt
                 | block | expressionStmt ;
-assignStmt     -> IDENTIFIER "=" expression "✨" ;
+assignStmt     -> IDENTIFIER ( "=" | "+=" ) expression "✨" ;
 ifStmt         -> "vibe" expression block ( "nah" block )? ;
 loopStmt       -> "ralph" expression block ;
 returnStmt     -> "ship" expression "✨" ;
